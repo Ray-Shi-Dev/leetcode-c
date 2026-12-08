@@ -1,0 +1,8 @@
+# Mutants that survive because they cannot change behaviour.
+# problem                          line  from  to    why
+
+0025-reverse-nodes-in-k-group       42   <     <=    # L == Rt swaps a slot with itself
+0025-reverse-nodes-in-k-group       59   <     <=    # P[n-1]->next is overwritten with NULL on line 64
+0155-min-stack                      31   >=    >     # full-stack guard; 3e4 calls never reach MAX_SIZE 30005
+0155-min-stack                      31   -1    +1    # same guard
+0933-number-of-recent-calls         33   <     <=    # dequeue is only called on a non-empty queue

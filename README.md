@@ -10,14 +10,19 @@ LeetCode problems I solved in C. Each `solution.c` is the accepted submission, u
 | 20 | [Valid Parentheses](problems/0020-valid-parentheses) | Easy | Stack | O(n) | O(n) | 20,000 | 27 / 27 |
 | 25 | [Reverse Nodes in k-Group](problems/0025-reverse-nodes-in-k-group) | Hard | Linked list, relink by address | O(n) | O(n) | 3,000 | 18 / 18 ¹ |
 | 94 | [Binary Tree Inorder Traversal](problems/0094-binary-tree-inorder-traversal) | Easy | Tree, DFS | O(n) | O(h) | 5,000 | 1 / 1 |
+| 110 | [Balanced Binary Tree](problems/0110-balanced-binary-tree) | Easy | Tree, recursive height | O(n log n) | O(h) | 6,000 | 8 / 8 ¹ |
+| 113 | [Path Sum II](problems/0113-path-sum-ii) | Medium | Tree, DFS with backtracking | O(n·h) | O(h) | 6,000 | 13 / 13 |
 | 144 | [Binary Tree Preorder Traversal](problems/0144-binary-tree-preorder-traversal) | Easy | Tree, DFS | O(n) | O(h) | 5,000 | 3 / 3 |
 | 145 | [Binary Tree Postorder Traversal](problems/0145-binary-tree-postorder-traversal) | Easy | Tree, DFS | O(n) | O(h) | 5,000 | 3 / 3 |
 | 155 | [Min Stack](problems/0155-min-stack) | Medium | Stack, auxiliary min stack | O(1) / op | O(n) | 2,000 runs | 10 / 10 ¹ |
 | 189 | [Rotate Array](problems/0189-rotate-array) | Medium | Array, index mapping | O(n) | O(n) | 5,000 | 6 / 6 |
 | 445 | [Add Two Numbers II](problems/0445-add-two-numbers-ii) | Medium | Linked list, carry | O(n+m) | O(n+m) | 5,000 | 27 / 27 |
+| 787 | [Cheapest Flights Within K Stops](problems/0787-cheapest-flights-within-k-stops) | Medium | Graph, Bellman–Ford, k + 1 rounds | O(k·(n+E)) | O(n) | 20,000 | 17 / 17 ¹ |
 | 933 | [Number of Recent Calls](problems/0933-number-of-recent-calls) | Easy | Queue, sliding window | O(1) amortised | O(n) | 2,000 runs | 5 / 5 ¹ |
+| 1334 | [Find the City With the Smallest Number of Neighbors at a Threshold Distance](problems/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance) | Medium | Graph, Floyd–Warshall | O(n³) | O(n²) | 20,000 | 25 / 25 ¹ |
+| 1382 | [Balance a Binary Search Tree](problems/1382-balance-a-binary-search-tree) | Medium | Tree, inorder + rebuild from middle | O(n) | O(n) | 3,000 | 10 / 10 |
 
-¹ Equivalent mutants left out of the count: 2 in #25, 2 in #155, 1 in #933. Each is explained in that problem's notes.
+¹ Equivalent mutants left out of the count: 2 in #25, 1 in #110, 2 in #155, 1 in #787, 1 in #933, 3 in #1334. Each is explained in that problem's notes.
 
 Problem statements are not copied here; each title links to the notes, which link to LeetCode.
 
@@ -45,7 +50,7 @@ flowchart LR
 
 **Memory.** Every test is built with AddressSanitizer and UndefinedBehaviorSanitizer under gcc and clang, and run again under Valgrind. Out-of-bounds access, use-after-free, leaks or signed overflow anywhere fail the build.
 
-**Mutation testing.** [`tools/mutate.py`](tools/mutate.py) changes one operator at a time in `solution.c` (`<` to `<=`, `+ 1` to `- 1`, `&&` to `||`, …), rebuilds and reruns the test. 106 of 111 mutants are caught. The other 5 cannot change behaviour, for example swapping an element with itself when the two indices meet in #25. They are listed with reasons in [`tools/equivalent-mutants.txt`](tools/equivalent-mutants.txt), and CI fails on any survivor not on that list.
+**Mutation testing.** [`tools/mutate.py`](tools/mutate.py) changes one operator at a time in `solution.c` (`<` to `<=`, `+ 1` to `- 1`, `&&` to `||`, …), rebuilds and reruns the test. 179 of 189 mutants are caught. The other 10 cannot change behaviour, for example swapping an element with itself when the two indices meet in #25. They are listed with reasons in [`tools/equivalent-mutants.txt`](tools/equivalent-mutants.txt), and CI fails on any survivor not on that list.
 
 ## Limits the solutions rely on
 
@@ -56,9 +61,13 @@ Fixed-size buffers sized from the problem's constraints. Fine for the judge; the
 | 20 | `char stack[10005]` | length ≤ 10⁴ |
 | 25 | `static ListNode *P[100000]` | n ≤ 5000; `static` also makes it non-reentrant |
 | 94 · 144 · 145 | `malloc(100 * sizeof(int))` | ≤ 100 nodes |
+| 113 | `int path[5000]`, `malloc(5000 …)` result arrays, globals | ≤ 5000 nodes; not reentrant |
 | 155 | two `int[30005]` stacks | ≤ 3·10⁴ calls |
 | 445 | `int A[100], B[100], R[101]` | ≤ 100 digits per number |
+| 787 | `int dist[100], temp[100]`, `INF = 10⁸` | n ≤ 100; dearest route 99 × 10⁴ |
 | 933 | `int data[10000]`, no wrap-around | ≤ 10⁴ calls |
+| 1334 | `int dist[100][100]`, `INF = 10⁸` | n ≤ 100; `INF + INF` fits in `int` |
+| 1382 | `malloc(10000 * sizeof(int))` | ≤ 10⁴ nodes |
 
 ## Run it
 

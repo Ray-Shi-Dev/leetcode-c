@@ -6,3 +6,8 @@
 0155-min-stack                      31   >=    >     # full-stack guard; 3e4 calls never reach MAX_SIZE 30005
 0155-min-stack                      31   -1    +1    # same guard
 0933-number-of-recent-calls         33   <     <=    # dequeue is only called on a non-empty queue
+0110-balanced-binary-tree           15   >     >=    # left == right: both branches return 1 + the same height
+0787-cheapest-flights-within-k-stops 19  <     <=    # an equal price writes the value temp[v] already holds
+1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance 28 < <= # an equal detour writes the value dist[i][j] already holds
+1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance 7 +1 -1  # count is at most n - 1, so city 0 still sets the first record
+1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance 7 + -    # same line: n - 1 is still >= any count
